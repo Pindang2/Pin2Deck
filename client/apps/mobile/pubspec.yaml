@@ -17,7 +17,7 @@ dependencies:
   pin2deck_widgets:
     path: ../../packages/widgets
   webview_flutter: ^4.14.1
-  webview_flutter_android: ^4.10.0
+  webview_flutter_android: ^4.14.1
 
 dev_dependencies:
   flutter_test:
