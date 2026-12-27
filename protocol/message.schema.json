@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["version", "type", "payload"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "type": { "type": "string" },
+    "payload": { "type": "object" }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "type": { "const": "hello" },
+        "payload": { "$ref": "#/$defs/hello" }
+      }
+    },
+    {
+      "properties": {
+        "type": { "const": "auth" },
+        "payload": {
+          "required": ["authKey"],
+          "additionalProperties": false,
+          "properties": { "authKey": { "type": "string" } }
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": { "const": "auth.ok" },
+        "payload": {
+          "additionalProperties": false,
+          "properties": { "mobileKey": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" } }
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": { "const": "layout.snapshot" },
+        "payload": { "$ref": "layout.schema.json" }
+      }
+    },
+    {
+      "properties": {
+        "type": { "const": "state.subscribe" },
+        "payload": {
+          "required": ["features"],
+          "additionalProperties": false,
+          "properties": { "features": { "type": "array", "items": { "type": "string" }, "uniqueItems": true } }
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": { "const": "state.update" },
+        "payload": {
+          "required": ["feature", "changes"],
+          "additionalProperties": false,
+          "properties": {
+            "feature": { "type": "string" },
+            "changes": { "type": "object" }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": { "const": "command" },
+        "payload": {
+          "required": ["name", "args"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string" },
+            "args": { "type": "object" }
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": { "const": "asset.get" },
+        "payload": {
+          "required": ["hash"],
+          "additionalProperties": false,
+          "properties": { "hash": { "$ref": "#/$defs/assetHash" } }
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": { "const": "asset.data" },
+        "payload": {
+          "required": ["hash", "data"],
+          "additionalProperties": false,
+          "properties": {
+            "hash": { "$ref": "#/$defs/assetHash" },
+            "data": { "type": ["string", "null"], "contentEncoding": "base64" }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "assetHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "hello": {
+      "oneOf": [
+        {
+          "required": ["role"],
+          "additionalProperties": false,
+          "properties": {
+            "role": { "enum": ["mobile", "editor", "nano"] },
+            "deviceName": { "type": "string", "minLength": 1, "maxLength": 80 }
+          }
+        },
+        {
+          "required": ["hostId"],
+          "additionalProperties": false,
+          "properties": { "hostId": { "type": "string" } }
+        }
+      ]
+    }
+  }
+}

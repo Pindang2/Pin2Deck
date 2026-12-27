@@ -1,0 +1,28 @@
+name: pin2deck_editor
+description: Android 기기로 Windows PC 상태를 확인하고 제어하는 Pin2Deck.
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: ^3.11.4
+
+dependencies:
+  crypto: ^3.0.7
+  file_selector: ^1.1.0
+  flutter:
+    sdk: flutter
+  pin2deck_core:
+    path: ../../packages/core
+  pin2deck_widgets:
+    path: ../../packages/widgets
+  webview_windows: ^0.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/licenses/suite-notices.json.gz

@@ -1,0 +1,929 @@
+{
+  "canvas": {
+    "width": 800,
+    "height": 1137
+  },
+  "panels": [
+    {
+      "id": "overview",
+      "title": "PC 정보",
+      "widgets": [
+        {
+          "id": "heading",
+          "type": "text",
+          "bounds": {
+            "x": 32,
+            "y": 18,
+            "width": 736,
+            "height": 48
+          },
+          "style": {
+            "bold": true,
+            "color": "#FFFFFF",
+            "fontSize": 36,
+            "text": "시스템 성능"
+          }
+        },
+        {
+          "id": "cpu-background",
+          "type": "shape",
+          "bounds": {
+            "x": 24,
+            "y": 80,
+            "width": 752,
+            "height": 244
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "cpu",
+          "type": "text",
+          "bounds": {
+            "x": 52,
+            "y": 100,
+            "width": 392,
+            "height": 48
+          },
+          "style": {
+            "color": "#74D9B3",
+            "fontSize": 36,
+            "format": "percent",
+            "label": "CPU"
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "cpuPercent"
+          }
+        },
+        {
+          "id": "cpu-clock",
+          "type": "text",
+          "bounds": {
+            "x": 460,
+            "y": 108,
+            "width": 288,
+            "height": 36
+          },
+          "style": {
+            "color": "#BDCEC7",
+            "fontSize": 25,
+            "format": "ghz",
+            "label": "클럭"
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "cpuClockMhz"
+          }
+        },
+        {
+          "id": "cpu-history",
+          "type": "graph",
+          "bounds": {
+            "x": 52,
+            "y": 166,
+            "width": 696,
+            "height": 132
+          },
+          "style": {
+            "color": "#74D9B3"
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "cpuPercent"
+          }
+        },
+        {
+          "id": "memory-background",
+          "type": "shape",
+          "bounds": {
+            "x": 24,
+            "y": 344,
+            "width": 752,
+            "height": 224
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "memory-value",
+          "type": "text",
+          "bounds": {
+            "x": 52,
+            "y": 366,
+            "width": 696,
+            "height": 44
+          },
+          "style": {
+            "color": "#FFFFFF",
+            "fontSize": 30,
+            "format": "gib",
+            "label": "RAM",
+            "totalField": "memoryTotalBytes"
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "memoryUsedBytes"
+          }
+        },
+        {
+          "id": "memory-gauge",
+          "type": "gauge",
+          "bounds": {
+            "x": 52,
+            "y": 426,
+            "width": 696,
+            "height": 12
+          },
+          "style": {
+            "color": "#74D9B3",
+            "label": "RAM 사용률"
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "memoryPercent"
+          }
+        },
+        {
+          "id": "gpu-value",
+          "type": "text",
+          "bounds": {
+            "x": 52,
+            "y": 478,
+            "width": 512,
+            "height": 48
+          },
+          "style": {
+            "color": "#BDCEC7",
+            "fontSize": 30,
+            "format": "percent",
+            "label": "GPU"
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "gpuPercent"
+          }
+        },
+        {
+          "id": "gpu-gauge",
+          "type": "gauge",
+          "bounds": {
+            "x": 658,
+            "y": 454,
+            "width": 90,
+            "height": 90
+          },
+          "style": {
+            "color": "#88A9F8",
+            "label": "GPU 사용률",
+            "shape": "ring"
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "gpuPercent"
+          }
+        },
+        {
+          "id": "disk-background",
+          "type": "shape",
+          "bounds": {
+            "x": 24,
+            "y": 588,
+            "width": 752,
+            "height": 302
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "disk-heading",
+          "type": "text",
+          "bounds": {
+            "x": 52,
+            "y": 610,
+            "width": 696,
+            "height": 44
+          },
+          "style": {
+            "bold": true,
+            "fontSize": 29,
+            "text": "디스크"
+          }
+        },
+        {
+          "id": "disk-usage",
+          "type": "diskList",
+          "bounds": {
+            "x": 52,
+            "y": 672,
+            "width": 696,
+            "height": 194
+          },
+          "style": {
+            "color": "#BDCEC7",
+            "fontSize": 25
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "disks"
+          }
+        },
+        {
+          "id": "network-background",
+          "type": "shape",
+          "bounds": {
+            "x": 24,
+            "y": 910,
+            "width": 752,
+            "height": 203
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "network-heading",
+          "type": "text",
+          "bounds": {
+            "x": 52,
+            "y": 932,
+            "width": 696,
+            "height": 42
+          },
+          "style": {
+            "bold": true,
+            "fontSize": 29,
+            "text": "유선·무선 네트워크"
+          }
+        },
+        {
+          "id": "network-receive",
+          "type": "text",
+          "bounds": {
+            "x": 52,
+            "y": 988,
+            "width": 696,
+            "height": 44
+          },
+          "style": {
+            "color": "#74D9B3",
+            "fontSize": 30,
+            "format": "network",
+            "label": "수신"
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "networkRxBytesPerSecond"
+          }
+        },
+        {
+          "id": "network-send",
+          "type": "text",
+          "bounds": {
+            "x": 52,
+            "y": 1046,
+            "width": 696,
+            "height": 44
+          },
+          "style": {
+            "color": "#BDCEC7",
+            "fontSize": 30,
+            "format": "network",
+            "label": "송신"
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "networkTxBytesPerSecond"
+          }
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "title": "미디어",
+      "widgets": [
+        {
+          "id": "art-background",
+          "type": "shape",
+          "bounds": {
+            "x": 116,
+            "y": 112,
+            "width": 568,
+            "height": 568
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "album-art",
+          "type": "image",
+          "bounds": {
+            "x": 116,
+            "y": 112,
+            "width": 568,
+            "height": 568
+          },
+          "style": {
+            "alt": "앨범 아트",
+            "fit": "contain"
+          },
+          "binding": {
+            "feature": "media",
+            "field": "artHash"
+          }
+        },
+        {
+          "id": "media-sessions",
+          "type": "mediaSessions",
+          "bounds": {
+            "x": 48,
+            "y": 24,
+            "width": 704,
+            "height": 68
+          },
+          "style": {},
+          "binding": {
+            "feature": "media",
+            "field": "sessions"
+          }
+        },
+        {
+          "id": "media-title",
+          "type": "text",
+          "bounds": {
+            "x": 48,
+            "y": 714,
+            "width": 704,
+            "height": 70
+          },
+          "style": {
+            "bold": true,
+            "color": "#FFFFFF",
+            "fontSize": 44,
+            "text": "재생 중인 미디어가 없습니다"
+          },
+          "binding": {
+            "feature": "media",
+            "field": "title"
+          }
+        },
+        {
+          "id": "media-artist",
+          "type": "text",
+          "bounds": {
+            "x": 48,
+            "y": 796,
+            "width": 704,
+            "height": 48
+          },
+          "style": {
+            "color": "#B5CAC0",
+            "fontSize": 31
+          },
+          "binding": {
+            "feature": "media",
+            "field": "artist"
+          }
+        },
+        {
+          "id": "media-status",
+          "type": "text",
+          "bounds": {
+            "x": 48,
+            "y": 850,
+            "width": 704,
+            "height": 40
+          },
+          "style": {
+            "color": "#74D9B3",
+            "fontSize": 25,
+            "format": "mediaStatus"
+          },
+          "binding": {
+            "feature": "media",
+            "field": "timeline"
+          }
+        },
+        {
+          "id": "media-transport",
+          "type": "mediaTransport",
+          "bounds": {
+            "x": 48,
+            "y": 910,
+            "width": 704,
+            "height": 116
+          },
+          "style": {
+            "transportStyle": "filled"
+          },
+          "binding": {
+            "feature": "media",
+            "field": "controls"
+          }
+        },
+        {
+          "id": "media-progress",
+          "type": "mediaProgress",
+          "bounds": {
+            "x": 48,
+            "y": 1040,
+            "width": 704,
+            "height": 72
+          },
+          "style": {
+            "progressStyle": "capsule"
+          },
+          "binding": {
+            "feature": "media",
+            "field": "timeline"
+          }
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "title": "음량",
+      "widgets": [
+        {
+          "id": "audio-output-background",
+          "type": "shape",
+          "bounds": {
+            "x": 24,
+            "y": 24,
+            "width": 752,
+            "height": 342
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "audio-output-label",
+          "type": "text",
+          "bounds": {
+            "x": 48,
+            "y": 48,
+            "width": 340,
+            "height": 44
+          },
+          "style": {
+            "bold": true,
+            "fontSize": 32,
+            "text": "출력 기기"
+          }
+        },
+        {
+          "id": "audio-outputs",
+          "type": "audioOutputs",
+          "bounds": {
+            "x": 48,
+            "y": 104,
+            "width": 340,
+            "height": 238
+          },
+          "style": {
+            "audioDeviceView": "radio"
+          },
+          "binding": {
+            "feature": "audio",
+            "field": "outputs"
+          }
+        },
+        {
+          "id": "audio-mixer-background",
+          "type": "shape",
+          "bounds": {
+            "x": 24,
+            "y": 386,
+            "width": 752,
+            "height": 727
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "audio-mixer-label",
+          "type": "text",
+          "bounds": {
+            "x": 48,
+            "y": 410,
+            "width": 704,
+            "height": 44
+          },
+          "style": {
+            "bold": true,
+            "fontSize": 32,
+            "text": "앱별 음량"
+          }
+        },
+        {
+          "id": "audio-mixer",
+          "type": "audioMixer",
+          "bounds": {
+            "x": 48,
+            "y": 470,
+            "width": 704,
+            "height": 620
+          },
+          "style": {
+            "groupByOutput": true,
+            "mixerFields": [
+              "icon",
+              "name",
+              "fader",
+              "volume",
+              "mute"
+            ],
+            "mixerOutputView": "tabs",
+            "mixerView": "list"
+          },
+          "binding": {
+            "feature": "audio",
+            "field": "sessions"
+          }
+        },
+        {
+          "id": "text-1795928567281748-0",
+          "type": "text",
+          "bounds": {
+            "x": 412,
+            "y": 48,
+            "width": 340,
+            "height": 44
+          },
+          "style": {
+            "bold": true,
+            "fontSize": 32,
+            "text": "입력 기기"
+          }
+        },
+        {
+          "id": "audioInputs-1795928585478376-1",
+          "type": "audioInputs",
+          "bounds": {
+            "x": 412,
+            "y": 104,
+            "width": 340,
+            "height": 238
+          },
+          "style": {
+            "audioDeviceView": "radio"
+          },
+          "binding": {
+            "feature": "audio",
+            "field": "inputs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discord",
+      "title": "Discord",
+      "widgets": [
+        {
+          "id": "background-1795408310028982-0",
+          "type": "background",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 800,
+            "height": 1137
+          },
+          "style": {}
+        },
+        {
+          "id": "voice-header-background",
+          "type": "shape",
+          "bounds": {
+            "x": 24,
+            "y": 24,
+            "width": 752,
+            "height": 166
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "voice-header",
+          "type": "text",
+          "bounds": {
+            "x": 48,
+            "y": 42,
+            "width": 704,
+            "height": 50
+          },
+          "style": {
+            "bold": true,
+            "color": "#EFF8F2",
+            "fontSize": 35,
+            "format": "discordChannel"
+          },
+          "binding": {
+            "feature": "discord",
+            "field": "channel"
+          }
+        },
+        {
+          "id": "voice-header-guild",
+          "type": "text",
+          "bounds": {
+            "x": 48,
+            "y": 94,
+            "width": 704,
+            "height": 36
+          },
+          "style": {
+            "color": "#ADC2B8",
+            "fontSize": 24
+          },
+          "binding": {
+            "feature": "discord",
+            "field": "guild"
+          }
+        },
+        {
+          "id": "voice-header-ping",
+          "type": "text",
+          "bounds": {
+            "x": 48,
+            "y": 134,
+            "width": 160,
+            "height": 40
+          },
+          "style": {
+            "align": "left",
+            "bold": true,
+            "color": "#74D9B3",
+            "fontSize": 29,
+            "format": "milliseconds"
+          },
+          "binding": {
+            "feature": "discord",
+            "field": "ping"
+          }
+        },
+        {
+          "id": "voice-header-hostname",
+          "type": "text",
+          "bounds": {
+            "x": 224,
+            "y": 136,
+            "width": 528,
+            "height": 36
+          },
+          "style": {
+            "align": "left",
+            "color": "#ADC2B8",
+            "fontSize": 21,
+            "format": "discordVoiceServer"
+          },
+          "binding": {
+            "feature": "discord",
+            "field": "hostname"
+          }
+        },
+        {
+          "id": "voice-controls-background",
+          "type": "shape",
+          "bounds": {
+            "x": 24,
+            "y": 210,
+            "width": 752,
+            "height": 394
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "voice-controls",
+          "type": "discordMicrophone",
+          "bounds": {
+            "x": 52,
+            "y": 228,
+            "width": 232,
+            "height": 98
+          },
+          "style": {},
+          "binding": {
+            "feature": "discord",
+            "field": "microphoneMuted"
+          },
+          "layer": {
+            "groupId": "group-1795344867315115-0"
+          }
+        },
+        {
+          "id": "voice-controls-headphones",
+          "type": "discordHeadphones",
+          "bounds": {
+            "x": 284,
+            "y": 228,
+            "width": 232,
+            "height": 98
+          },
+          "style": {},
+          "binding": {
+            "feature": "discord",
+            "field": "headphonesMuted"
+          },
+          "layer": {
+            "groupId": "group-1795344867315115-0"
+          }
+        },
+        {
+          "id": "voice-controls-leaveChannel",
+          "type": "discordLeaveChannel",
+          "bounds": {
+            "x": 516,
+            "y": 228,
+            "width": 232,
+            "height": 98
+          },
+          "style": {},
+          "binding": {
+            "feature": "discord",
+            "field": "channelId"
+          },
+          "layer": {
+            "groupId": "group-1795344867315115-0"
+          }
+        },
+        {
+          "id": "voice-controls-pushToTalk",
+          "type": "discordPushToTalk",
+          "bounds": {
+            "x": 52,
+            "y": 328,
+            "width": 232,
+            "height": 98
+          },
+          "style": {},
+          "binding": {
+            "feature": "discord",
+            "field": "pushToTalkEnabled"
+          },
+          "layer": {
+            "groupId": "group-1795344867315115-0"
+          }
+        },
+        {
+          "id": "voice-controls-soundboard",
+          "type": "discordSoundboard",
+          "bounds": {
+            "x": 284,
+            "y": 328,
+            "width": 232,
+            "height": 98
+          },
+          "style": {},
+          "binding": {
+            "feature": "discord",
+            "field": "soundboardPage"
+          },
+          "layer": {
+            "groupId": "group-1795344867315115-0"
+          }
+        },
+        {
+          "id": "voice-controls-favoriteSound",
+          "type": "discordTrigger",
+          "bounds": {
+            "x": 516,
+            "y": 328,
+            "width": 232,
+            "height": 98
+          },
+          "style": {},
+          "binding": {
+            "feature": "discord",
+            "field": "status"
+          },
+          "layer": {
+            "groupId": "group-1795344867315115-0"
+          }
+        },
+        {
+          "id": "voice-levels",
+          "type": "slider",
+          "bounds": {
+            "x": 52,
+            "y": 436,
+            "width": 696,
+            "height": 76
+          },
+          "style": {},
+          "binding": {
+            "feature": "discord",
+            "field": "inputVolume"
+          },
+          "layer": {
+            "groupId": "group-1795344947834668-1"
+          }
+        },
+        {
+          "id": "voice-levels-outputVolume",
+          "type": "slider",
+          "bounds": {
+            "x": 52,
+            "y": 512,
+            "width": 696,
+            "height": 76
+          },
+          "style": {},
+          "binding": {
+            "feature": "discord",
+            "field": "outputVolume"
+          },
+          "layer": {
+            "groupId": "group-1795344947834668-1"
+          }
+        },
+        {
+          "id": "voice-members-background",
+          "type": "shape",
+          "bounds": {
+            "x": 24,
+            "y": 624,
+            "width": 752,
+            "height": 489
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "voice-members",
+          "type": "discordMembers",
+          "bounds": {
+            "x": 48,
+            "y": 646,
+            "width": 704,
+            "height": 445
+          },
+          "style": {
+            "memberFields": [
+              "avatar",
+              "name",
+              "status",
+              "fader",
+              "volume"
+            ],
+            "memberSliderWidthPercent": 66,
+            "memberView": "list"
+          },
+          "binding": {
+            "feature": "discord",
+            "field": "members"
+          }
+        }
+      ]
+    },
+    {
+      "id": "buttons",
+      "title": "버튼",
+      "widgets": [
+        {
+          "id": "startup-calc",
+          "type": "button",
+          "bounds": {
+            "x": 32,
+            "y": 32,
+            "width": 232,
+            "height": 232
+          },
+          "style": {
+            "background": "#31594D",
+            "color": "#E8F8F0",
+            "fontSize": 33,
+            "icon": "launch",
+            "text": "계산기"
+          }
+        },
+        {
+          "id": "startup-explorer",
+          "type": "button",
+          "bounds": {
+            "x": 284,
+            "y": 32,
+            "width": 232,
+            "height": 232
+          },
+          "style": {
+            "background": "#2A4A5A",
+            "color": "#E8F8F0",
+            "fontSize": 33,
+            "icon": "file",
+            "text": "파일 탐색기"
+          }
+        }
+      ]
+    }
+  ]
+}

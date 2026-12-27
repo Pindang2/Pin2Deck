@@ -1,0 +1,929 @@
+{
+  "canvas": {
+    "width": 1280,
+    "height": 632
+  },
+  "panels": [
+    {
+      "id": "overview",
+      "title": "PC 정보",
+      "widgets": [
+        {
+          "id": "heading",
+          "type": "text",
+          "bounds": {
+            "x": 36.0,
+            "y": 17.555555555555557,
+            "width": 420.0,
+            "height": 45.644444444444446
+          },
+          "style": {
+            "bold": true,
+            "color": "#FFFFFF",
+            "fontSize": 36,
+            "text": "시스템 성능"
+          }
+        },
+        {
+          "id": "cpu-background",
+          "type": "shape",
+          "bounds": {
+            "x": 32.0,
+            "y": 77.24444444444444,
+            "width": 594.0,
+            "height": 244.0222222222222
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "cpu",
+          "type": "text",
+          "bounds": {
+            "x": 56.0,
+            "y": 96.55555555555556,
+            "width": 320.0,
+            "height": 47.4
+          },
+          "style": {
+            "color": "#74D9B3",
+            "fontSize": 36,
+            "format": "percent",
+            "label": "CPU"
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "cpuPercent"
+          }
+        },
+        {
+          "id": "cpu-clock",
+          "type": "text",
+          "bounds": {
+            "x": 56.0,
+            "y": 145.7111111111111,
+            "width": 220.0,
+            "height": 34.233333333333334
+          },
+          "style": {
+            "color": "#BDCEC7",
+            "fontSize": 25,
+            "format": "ghz",
+            "label": "클럭"
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "cpuClockMhz"
+          }
+        },
+        {
+          "id": "cpu-history",
+          "type": "graph",
+          "bounds": {
+            "x": 56.0,
+            "y": 201.01111111111112,
+            "width": 546.0,
+            "height": 94.8
+          },
+          "style": {
+            "color": "#74D9B3"
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "cpuPercent"
+          }
+        },
+        {
+          "id": "memory-background",
+          "type": "shape",
+          "bounds": {
+            "x": 650.0,
+            "y": 77.24444444444444,
+            "width": 598.0,
+            "height": 244.0222222222222
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "memory-value",
+          "type": "text",
+          "bounds": {
+            "x": 674.0,
+            "y": 98.3111111111111,
+            "width": 520.0,
+            "height": 45.644444444444446
+          },
+          "style": {
+            "color": "#FFFFFF",
+            "fontSize": 30,
+            "format": "gib",
+            "label": "RAM",
+            "totalField": "memoryTotalBytes"
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "memoryUsedBytes"
+          }
+        },
+        {
+          "id": "memory-gauge",
+          "type": "gauge",
+          "bounds": {
+            "x": 674.0,
+            "y": 158.87777777777777,
+            "width": 546.0,
+            "height": 10.533333333333331
+          },
+          "style": {
+            "color": "#74D9B3",
+            "label": "RAM 사용률"
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "memoryPercent"
+          }
+        },
+        {
+          "id": "gpu-value",
+          "type": "text",
+          "bounds": {
+            "x": 674.0,
+            "y": 229.1,
+            "width": 330.0,
+            "height": 46.52222222222222
+          },
+          "style": {
+            "color": "#BDCEC7",
+            "fontSize": 30,
+            "format": "percent",
+            "label": "GPU"
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "gpuPercent"
+          }
+        },
+        {
+          "id": "gpu-gauge",
+          "type": "gauge",
+          "bounds": {
+            "x": 1115.0,
+            "y": 206.27777777777777,
+            "width": 88.0,
+            "height": 89.53333333333335
+          },
+          "style": {
+            "color": "#88A9F8",
+            "label": "GPU 사용률",
+            "shape": "ring"
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "gpuPercent"
+          }
+        },
+        {
+          "id": "disk-background",
+          "type": "shape",
+          "bounds": {
+            "x": 32.0,
+            "y": 342.3333333333333,
+            "width": 594.0,
+            "height": 261.5777777777778
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "disk-heading",
+          "type": "text",
+          "bounds": {
+            "x": 56.0,
+            "y": 359.88888888888886,
+            "width": 475.0,
+            "height": 40.37777777777778
+          },
+          "style": {
+            "bold": true,
+            "fontSize": 29,
+            "text": "디스크"
+          }
+        },
+        {
+          "id": "disk-usage",
+          "type": "diskList",
+          "bounds": {
+            "x": 56.0,
+            "y": 416.94444444444446,
+            "width": 546.0,
+            "height": 162.38888888888889
+          },
+          "style": {
+            "color": "#BDCEC7",
+            "fontSize": 25
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "disks"
+          }
+        },
+        {
+          "id": "network-background",
+          "type": "shape",
+          "bounds": {
+            "x": 650.0,
+            "y": 342.3333333333333,
+            "width": 598.0,
+            "height": 261.5777777777778
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "network-heading",
+          "type": "text",
+          "bounds": {
+            "x": 674.0,
+            "y": 359.88888888888886,
+            "width": 475.0,
+            "height": 40.37777777777778
+          },
+          "style": {
+            "bold": true,
+            "fontSize": 29,
+            "text": "유선·무선 네트워크"
+          }
+        },
+        {
+          "id": "network-receive",
+          "type": "text",
+          "bounds": {
+            "x": 674.0,
+            "y": 416.94444444444446,
+            "width": 546.0,
+            "height": 43.888888888888886
+          },
+          "style": {
+            "color": "#74D9B3",
+            "fontSize": 30,
+            "format": "network",
+            "label": "수신"
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "networkRxBytesPerSecond"
+          }
+        },
+        {
+          "id": "network-send",
+          "type": "text",
+          "bounds": {
+            "x": 674.0,
+            "y": 474.8777777777778,
+            "width": 546.0,
+            "height": 43.888888888888886
+          },
+          "style": {
+            "color": "#BDCEC7",
+            "fontSize": 30,
+            "format": "network",
+            "label": "송신"
+          },
+          "binding": {
+            "feature": "sysinfo",
+            "field": "networkTxBytesPerSecond"
+          }
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "title": "미디어",
+      "widgets": [
+        {
+          "id": "art-background",
+          "type": "shape",
+          "bounds": {
+            "x": 32.0,
+            "y": 123.92222222222222,
+            "width": 368.0,
+            "height": 370.47777777777776
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "album-art",
+          "type": "image",
+          "bounds": {
+            "x": 32.0,
+            "y": 126.4,
+            "width": 368.0,
+            "height": 367.99999999999994
+          },
+          "style": {
+            "alt": "앨범 아트",
+            "fit": "contain"
+          },
+          "binding": {
+            "feature": "media",
+            "field": "artHash"
+          }
+        },
+        {
+          "id": "media-sessions",
+          "type": "mediaSessions",
+          "bounds": {
+            "x": 512.0,
+            "y": 35.111111111111114,
+            "width": 696.0,
+            "height": 58.81111111111111
+          },
+          "style": {},
+          "binding": {
+            "feature": "media",
+            "field": "sessions"
+          }
+        },
+        {
+          "id": "media-title",
+          "type": "text",
+          "bounds": {
+            "x": 504.0,
+            "y": 140.44444444444446,
+            "width": 696.0,
+            "height": 108.84444444444443
+          },
+          "style": {
+            "bold": true,
+            "color": "#FFFFFF",
+            "fontSize": 60,
+            "text": "재생 중인 미디어가 없습니다"
+          },
+          "binding": {
+            "feature": "media",
+            "field": "title"
+          }
+        },
+        {
+          "id": "media-artist",
+          "type": "text",
+          "bounds": {
+            "x": 512.0,
+            "y": 238.75555555555556,
+            "width": 696.0,
+            "height": 46.52222222222222
+          },
+          "style": {
+            "color": "#B5CAC0",
+            "fontSize": 31
+          },
+          "binding": {
+            "feature": "media",
+            "field": "artist"
+          }
+        },
+        {
+          "id": "media-status",
+          "type": "text",
+          "bounds": {
+            "x": 512.0,
+            "y": 294.93333333333334,
+            "width": 260.0,
+            "height": 39.5
+          },
+          "style": {
+            "color": "#74D9B3",
+            "fontSize": 25,
+            "format": "mediaStatus"
+          },
+          "binding": {
+            "feature": "media",
+            "field": "timeline"
+          }
+        },
+        {
+          "id": "media-transport",
+          "type": "mediaTransport",
+          "bounds": {
+            "x": 504.0,
+            "y": 352.0,
+            "width": 696.0,
+            "height": 105.33333333333331
+          },
+          "style": {
+            "transportStyle": "filled"
+          },
+          "binding": {
+            "feature": "media",
+            "field": "controls"
+          }
+        },
+        {
+          "id": "media-progress",
+          "type": "mediaProgress",
+          "bounds": {
+            "x": 504.0,
+            "y": 469.4222222222222,
+            "width": 696.0,
+            "height": 61.44444444444444
+          },
+          "style": {
+            "progressStyle": "capsule"
+          },
+          "binding": {
+            "feature": "media",
+            "field": "timeline"
+          }
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "title": "음량",
+      "widgets": [
+        {
+          "id": "audio-output-background",
+          "type": "shape",
+          "bounds": {
+            "x": 24.0,
+            "y": 32.0,
+            "width": 336.0,
+            "height": 592.0
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "audio-output-label",
+          "type": "text",
+          "bounds": {
+            "x": 40.0,
+            "y": 48.0,
+            "width": 320.0,
+            "height": 40.0
+          },
+          "style": {
+            "bold": true,
+            "fontSize": 32,
+            "text": "출력 기기"
+          }
+        },
+        {
+          "id": "audio-outputs",
+          "type": "audioOutputs",
+          "bounds": {
+            "x": 40.0,
+            "y": 96.0,
+            "width": 304.0,
+            "height": 200.0
+          },
+          "style": {
+            "audioDeviceView": "radio"
+          },
+          "binding": {
+            "feature": "audio",
+            "field": "outputs"
+          }
+        },
+        {
+          "id": "audio-mixer-background",
+          "type": "shape",
+          "bounds": {
+            "x": 376.0,
+            "y": 32.0,
+            "width": 872.0,
+            "height": 592.0
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "audio-mixer-label",
+          "type": "text",
+          "bounds": {
+            "x": 400.0,
+            "y": 56.0,
+            "width": 500.0,
+            "height": 38.62222222222222
+          },
+          "style": {
+            "bold": true,
+            "fontSize": 32,
+            "text": "앱별 음량"
+          }
+        },
+        {
+          "id": "audio-mixer",
+          "type": "audioMixer",
+          "bounds": {
+            "x": 400.0,
+            "y": 106.35555555555555,
+            "width": 824.0,
+            "height": 517.6444444444444
+          },
+          "style": {
+            "groupByOutput": true,
+            "mixerFields": [
+              "icon",
+              "name",
+              "fader",
+              "volume",
+              "mute"
+            ],
+            "mixerOutputView": "tabs",
+            "mixerView": "list"
+          },
+          "binding": {
+            "feature": "audio",
+            "field": "sessions"
+          }
+        },
+        {
+          "id": "text-1795928567281748-0",
+          "type": "text",
+          "bounds": {
+            "x": 40.0,
+            "y": 324.6222222222222,
+            "width": 320.0,
+            "height": 40.0
+          },
+          "style": {
+            "bold": true,
+            "fontSize": 32,
+            "text": "입력 기기"
+          }
+        },
+        {
+          "id": "audioInputs-1795928585478376-1",
+          "type": "audioInputs",
+          "bounds": {
+            "x": 40.0,
+            "y": 384.0,
+            "width": 304.0,
+            "height": 223.99999999999997
+          },
+          "style": {
+            "audioDeviceView": "radio"
+          },
+          "binding": {
+            "feature": "audio",
+            "field": "inputs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discord",
+      "title": "Discord",
+      "widgets": [
+        {
+          "id": "background-1795408310028982-0",
+          "type": "background",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 632
+          },
+          "style": {}
+        },
+        {
+          "id": "voice-header-background",
+          "type": "shape",
+          "bounds": {
+            "x": 36.0,
+            "y": 31.6,
+            "width": 510.0,
+            "height": 200.0
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "voice-header",
+          "type": "text",
+          "bounds": {
+            "x": 62.99999999999994,
+            "y": 52.5333333333333,
+            "width": 456.0,
+            "height": 48.66400000000001
+          },
+          "style": {
+            "bold": true,
+            "color": "#EFF8F2",
+            "fontSize": 35,
+            "format": "discordChannel"
+          },
+          "binding": {
+            "feature": "discord",
+            "field": "channel"
+          }
+        },
+        {
+          "id": "voice-header-guild",
+          "type": "text",
+          "bounds": {
+            "x": 70.0,
+            "y": 100.4528888888889,
+            "width": 567.0,
+            "height": 38.236
+          },
+          "style": {
+            "color": "#ADC2B8",
+            "fontSize": 24
+          },
+          "binding": {
+            "feature": "discord",
+            "field": "guild"
+          }
+        },
+        {
+          "id": "voice-header-ping",
+          "type": "text",
+          "bounds": {
+            "x": 70.0,
+            "y": 137.42488888888886,
+            "width": 362.88,
+            "height": 48.66400000000001
+          },
+          "style": {
+            "align": "left",
+            "bold": true,
+            "color": "#74D9B3",
+            "fontSize": 29,
+            "format": "milliseconds"
+          },
+          "binding": {
+            "feature": "discord",
+            "field": "ping"
+          }
+        },
+        {
+          "id": "voice-header-hostname",
+          "type": "text",
+          "bounds": {
+            "x": 70.0,
+            "y": 166.97088888888888,
+            "width": 362.88,
+            "height": 38.236
+          },
+          "style": {
+            "align": "left",
+            "color": "#ADC2B8",
+            "fontSize": 21,
+            "format": "discordVoiceServer"
+          },
+          "binding": {
+            "feature": "discord",
+            "field": "hostname"
+          }
+        },
+        {
+          "id": "voice-controls-background",
+          "type": "shape",
+          "bounds": {
+            "x": 36.0,
+            "y": 247.77222222222213,
+            "width": 510.0,
+            "height": 352.62777777777785
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "voice-controls",
+          "type": "discordMicrophone",
+          "bounds": {
+            "x": 68.0,
+            "y": 275.45277777777756,
+            "width": 148.66666666666666,
+            "height": 73.73333333333333
+          },
+          "style": {},
+          "binding": {
+            "feature": "discord",
+            "field": "microphoneMuted"
+          },
+          "layer": {
+            "groupId": "group-1795344867315115-0"
+          }
+        },
+        {
+          "id": "voice-controls-headphones",
+          "type": "discordHeadphones",
+          "bounds": {
+            "x": 216.66666666666663,
+            "y": 275.45277777777756,
+            "width": 148.66666666666666,
+            "height": 73.73333333333333
+          },
+          "style": {},
+          "binding": {
+            "feature": "discord",
+            "field": "headphonesMuted"
+          },
+          "layer": {
+            "groupId": "group-1795344867315115-0"
+          }
+        },
+        {
+          "id": "voice-controls-leaveChannel",
+          "type": "discordLeaveChannel",
+          "bounds": {
+            "x": 365.3333333333333,
+            "y": 275.45277777777756,
+            "width": 148.66666666666666,
+            "height": 73.73333333333333
+          },
+          "style": {},
+          "binding": {
+            "feature": "discord",
+            "field": "channelId"
+          },
+          "layer": {
+            "groupId": "group-1795344867315115-0"
+          }
+        },
+        {
+          "id": "voice-controls-pushToTalk",
+          "type": "discordPushToTalk",
+          "bounds": {
+            "x": 68.0,
+            "y": 363.5194444444444,
+            "width": 148.66666666666666,
+            "height": 73.73333333333333
+          },
+          "style": {},
+          "binding": {
+            "feature": "discord",
+            "field": "pushToTalkEnabled"
+          },
+          "layer": {
+            "groupId": "group-1795344867315115-0"
+          }
+        },
+        {
+          "id": "voice-controls-soundboard",
+          "type": "discordSoundboard",
+          "bounds": {
+            "x": 216.66666666666663,
+            "y": 363.5194444444444,
+            "width": 148.66666666666666,
+            "height": 73.73333333333333
+          },
+          "style": {},
+          "binding": {
+            "feature": "discord",
+            "field": "soundboardPage"
+          },
+          "layer": {
+            "groupId": "group-1795344867315115-0"
+          }
+        },
+        {
+          "id": "voice-controls-favoriteSound",
+          "type": "discordTrigger",
+          "bounds": {
+            "x": 365.3333333333333,
+            "y": 363.5194444444444,
+            "width": 148.66666666666666,
+            "height": 73.73333333333333
+          },
+          "style": {},
+          "binding": {
+            "feature": "discord",
+            "field": "status"
+          },
+          "layer": {
+            "groupId": "group-1795344867315115-0"
+          }
+        },
+        {
+          "id": "voice-levels",
+          "type": "slider",
+          "bounds": {
+            "x": 73.5,
+            "y": 447.99999999999994,
+            "width": 435.0,
+            "height": 77.68333333333334
+          },
+          "style": {},
+          "binding": {
+            "feature": "discord",
+            "field": "inputVolume"
+          },
+          "layer": {
+            "groupId": "group-1795344947834668-1"
+          }
+        },
+        {
+          "id": "voice-levels-outputVolume",
+          "type": "slider",
+          "bounds": {
+            "x": 73.5,
+            "y": 512.3833333333334,
+            "width": 435.0,
+            "height": 77.68333333333334
+          },
+          "style": {},
+          "binding": {
+            "feature": "discord",
+            "field": "outputVolume"
+          },
+          "layer": {
+            "groupId": "group-1795344947834668-1"
+          }
+        },
+        {
+          "id": "voice-members-background",
+          "type": "shape",
+          "bounds": {
+            "x": 560.0,
+            "y": 31.59999999999999,
+            "width": 688.0,
+            "height": 568.8
+          },
+          "style": {
+            "fill": "#21332D"
+          }
+        },
+        {
+          "id": "voice-members",
+          "type": "discordMembers",
+          "bounds": {
+            "x": 584.0,
+            "y": 52.5333333333333,
+            "width": 640.0,
+            "height": 520.0
+          },
+          "style": {
+            "memberFields": [
+              "avatar",
+              "name",
+              "status",
+              "fader",
+              "volume"
+            ],
+            "memberSliderWidthPercent": 66,
+            "memberView": "list"
+          },
+          "binding": {
+            "feature": "discord",
+            "field": "members"
+          }
+        }
+      ]
+    },
+    {
+      "id": "buttons",
+      "title": "버튼",
+      "widgets": [
+        {
+          "id": "startup-calc",
+          "type": "button",
+          "bounds": {
+            "x": 40.0,
+            "y": 40.0,
+            "width": 192.0,
+            "height": 192.0
+          },
+          "style": {
+            "background": "#31594D",
+            "color": "#E8F8F0",
+            "fontSize": 33,
+            "icon": "launch",
+            "text": "계산기"
+          }
+        },
+        {
+          "id": "startup-explorer",
+          "type": "button",
+          "bounds": {
+            "x": 248.0,
+            "y": 40.0,
+            "width": 192.0,
+            "height": 192.0
+          },
+          "style": {
+            "background": "#2A4A5A",
+            "color": "#E8F8F0",
+            "fontSize": 33,
+            "icon": "file",
+            "text": "파일 탐색기"
+          }
+        }
+      ]
+    }
+  ]
+}

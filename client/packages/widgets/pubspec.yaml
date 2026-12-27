@@ -1,0 +1,35 @@
+name: pin2deck_widgets
+description: 휴대폰과 편집기가 공유하는 Pin2Deck 위젯.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  crypto: ^3.0.7
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_svg: ^2.3.4
+  path_provider: ^2.1.6
+  pin2deck_core:
+    path: ../core
+
+flutter:
+  assets:
+    - assets/l10n/
+    - assets/brand/pin2deck-lockup.png
+    - assets/brand/pin2deck-symbol.png
+    - assets/fonts/licenses/
+  fonts:
+    - family: Pretendard JP
+      fonts:
+        - asset: assets/fonts/PretendardJPVariable.ttf
+    - family: Noto Sans
+      fonts:
+        - asset: assets/fonts/NotoSansVariable.ttf
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/RobotoVariable.ttf

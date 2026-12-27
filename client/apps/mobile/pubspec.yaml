@@ -1,0 +1,33 @@
+name: pin2deck_mobile
+description: Pin2Deck Android 대시보드.
+publish_to: 'none'
+version: 1.0.0+2004
+
+environment:
+  sdk: ^3.11.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_secure_storage: 11.2.0
+  mobile_scanner: 7.5.0
+  nsd: 5.0.1
+  pin2deck_core:
+    path: ../../packages/core
+  pin2deck_widgets:
+    path: ../../packages/widgets
+  webview_flutter: ^4.14.1
+  webview_flutter_android: ^4.10.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/licenses/mobile-notices.json.gz
+    - assets/performance/avatar-fixtures/

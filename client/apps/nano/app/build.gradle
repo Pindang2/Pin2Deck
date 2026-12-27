@@ -1,0 +1,77 @@
+plugins {
+    id 'com.android.application' version '8.11.1'
+}
+
+def releaseSigning = ['KEYSTORE', 'STORE_PASSWORD', 'KEY_ALIAS', 'KEY_PASSWORD']
+    .collectEntries { [(it): providers.environmentVariable("PIN2DECK_ANDROID_${it}").orNull] }
+def hasReleaseSigning = releaseSigning.values().every { it?.trim() }
+
+android {
+    namespace 'com.pin2deck.nano'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.pin2deck.nano'
+        minSdk 14
+        targetSdk 35
+        versionCode 3
+        versionName '1.0.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    sourceSets {
+        main.java.srcDir '../../adb-pairing/src'
+        main.res.srcDir '../../mobile/android/app/src/main/res'
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            release {
+                storeFile file(releaseSigning.KEYSTORE)
+                storePassword releaseSigning.STORE_PASSWORD
+                keyAlias releaseSigning.KEY_ALIAS
+                keyPassword releaseSigning.KEY_PASSWORD
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+        }
+        release {
+            signingConfig signingConfigs.findByName('release')
+        }
+    }
+}
+
+def verifyReleaseSigning = tasks.register('verifyReleaseSigning') {
+    doLast {
+        if (!hasReleaseSigning) {
+            throw new GradleException('Set the PIN2DECK_ANDROID_* release signing environment variables.')
+        }
+        if (releaseSigning.KEY_ALIAS.equalsIgnoreCase('androiddebugkey')) {
+            throw new GradleException('Pin2Deck release APKs require a dedicated signing key.')
+        }
+    }
+}
+tasks.matching { it.name == 'preReleaseBuild' }.configureEach {
+    dependsOn verifyReleaseSigning
+}
+
+dependencies {
+    implementation 'com.squareup.okhttp3:okhttp:3.12.13'
+    implementation 'org.conscrypt:conscrypt-android:2.5.3'
+    implementation('com.journeyapps:zxing-android-embedded:3.6.0') {
+        exclude group: 'com.android.support'
+        exclude group: 'com.google.zxing', module: 'core'
+    }
+    // Jetifier maps the API 14 scanner's support-v4 references to AndroidX.
+    implementation 'androidx.core:core:1.6.0'
+    implementation 'androidx.fragment:fragment:1.3.6'
+    implementation 'com.google.zxing:core:3.3.0'
+}

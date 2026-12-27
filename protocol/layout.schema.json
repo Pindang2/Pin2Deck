@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["canvas", "panels"],
+  "additionalProperties": false,
+  "properties": {
+    "canvas": { "$ref": "#/$defs/canvas" },
+    "panels": { "type": "array", "items": { "$ref": "#/$defs/panel" } },
+    "theme": { "$ref": "#/$defs/theme" },
+    "audioDevices": { "$ref": "#/$defs/audioDevices" }
+  },
+  "$defs": {
+    "audioDevices": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "outputs": { "type": "array", "items": { "$ref": "#/$defs/audioDevice" } },
+        "inputs": { "type": "array", "items": { "$ref": "#/$defs/audioDevice" } }
+      }
+    },
+    "audioDevice": {
+      "type": "object",
+      "required": ["id", "systemName"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "systemName": { "type": "string" },
+        "label": { "type": "string" }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "required": ["seedColor"],
+      "additionalProperties": false,
+      "properties": {
+        "seedColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "dark": { "type": "boolean" }
+      }
+    },
+    "canvas": {
+      "type": "object",
+      "required": ["width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "panel": {
+      "type": "object",
+      "required": ["id", "title", "widgets"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "customTitle": { "type": "boolean" },
+        "widgets": { "type": "array", "items": { "$ref": "#/$defs/widget" } }
+      }
+    },
+    "widget": {
+      "type": "object",
+      "required": ["id", "type", "bounds", "style"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "bounds": { "$ref": "#/$defs/bounds" },
+        "style": { "type": "object" },
+        "binding": { "type": "object" },
+        "layer": { "$ref": "#/$defs/layer" }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "groupId": { "type": "string" },
+        "hidden": { "type": "boolean" },
+        "locked": { "type": "boolean" }
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "required": ["x", "y", "width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    }
+  }
+}

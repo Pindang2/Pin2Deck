@@ -1,0 +1,55 @@
+[
+  { "version": 1, "type": "hello", "payload": { "role": "mobile" } },
+  { "version": 1, "type": "hello", "payload": { "role": "editor" } },
+  { "version": 1, "type": "hello", "payload": { "role": "nano", "deviceName": "Test Nano" } },
+  { "version": 1, "type": "hello", "payload": { "hostId": "example-host" } },
+  {
+    "version": 1,
+    "type": "auth",
+    "payload": { "authKey": "example-key-for-tests" }
+  },
+  { "version": 1, "type": "auth.ok", "payload": {} },
+  {
+    "version": 1,
+    "type": "layout.snapshot",
+    "payload": {
+      "canvas": { "width": 1280, "height": 720 },
+      "panels": []
+    }
+  },
+  {
+    "version": 1,
+    "type": "state.subscribe",
+    "payload": { "features": ["sysinfo"] }
+  },
+  {
+    "version": 1,
+    "type": "state.update",
+    "payload": { "feature": "sysinfo", "changes": { "cpuPercent": 37.5 } }
+  },
+  {
+    "version": 1,
+    "type": "state.update",
+    "payload": { "feature": "host.info", "changes": { "name": "WORKSTATION" } }
+  },
+  {
+    "version": 1,
+    "type": "command",
+    "payload": { "name": "action.run", "args": { "buttonId": "browser" } }
+  },
+  {
+    "version": 1,
+    "type": "asset.get",
+    "payload": {
+      "hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+    }
+  },
+  {
+    "version": 1,
+    "type": "asset.data",
+    "payload": {
+      "hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+      "data": "aGVsbG8="
+    }
+  }
+]

@@ -1,0 +1,35 @@
+/host/target/
+**/.dart_tool/
+**/.gradle/
+**/.idea/
+**/.flutter-plugins-dependencies
+**/build/
+**/__pycache__/
+*.log
+*.iml
+
+# Local configuration and signing credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+local.properties
+key.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+
+# Android build outputs and local test data
+*.apk
+*.aab
+**/.kotlin/
+**/.cxx/
+/client/apps/mobile/assets/performance/avatars/
+
+# Internal planning and working notes
+/plan.md
+/plan-macos.md
+docs/

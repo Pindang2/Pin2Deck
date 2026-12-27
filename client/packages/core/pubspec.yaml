@@ -1,0 +1,13 @@
+name: pin2deck_core
+description: Pin2Deck 프로토콜, 레이아웃 모델과 연결 클라이언트.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  crypto: ^3.0.7
+
+dev_dependencies:
+  test: ^1.29.0

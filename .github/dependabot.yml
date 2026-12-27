@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /host
+    schedule:
+      interval: weekly
+  - package-ecosystem: pub
+    directories:
+      - /client/apps/editor
+      - /client/apps/mobile
+      - /client/packages/core
+      - /client/packages/widgets
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: gradle
+    directories:
+      - /client/apps/mobile/android
+      - /client/apps/nano
+    schedule:
+      interval: weekly
