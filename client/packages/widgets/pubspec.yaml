@@ -13,7 +13,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_svg: ^2.3.4
-  path_provider: ^2.1.6
+  path_provider: ^2.1.7
   pin2deck_core:
     path: ../core
 
