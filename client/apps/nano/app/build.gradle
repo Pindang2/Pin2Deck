@@ -65,7 +65,7 @@ tasks.matching { it.name == 'preReleaseBuild' }.configureEach {
 
 dependencies {
     implementation 'com.squareup.okhttp3:okhttp:3.12.13'
-    implementation 'org.conscrypt:conscrypt-android:2.5.3'
+    implementation 'org.conscrypt:conscrypt-android:2.10.0'
     implementation('com.journeyapps:zxing-android-embedded:3.6.0') {
         exclude group: 'com.android.support'
         exclude group: 'com.google.zxing', module: 'core'
