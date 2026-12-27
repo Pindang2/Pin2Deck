@@ -29,6 +29,6 @@ tungstenite = "0.30"
 zeroize = "1"
 
 [target.'cfg(windows)'.dependencies]
-qrcode = { version = "0.14", default-features = false }
+qrcode = { version = "0.15", default-features = false }
 tray-icon = { version = "0.26", default-features = false }
 windows-sys = { version = "0.61", features = ["Win32_Globalization", "Win32_Graphics_Gdi", "Win32_Security_Credentials", "Win32_System_JobObjects", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }
