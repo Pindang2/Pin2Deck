@@ -53,6 +53,10 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     let directory = data_directory()?;
     let Some(_instance) = acquire_instance_lock(&directory)? else {
+        #[cfg(windows)]
+        if open_editor_requested() {
+            editor_launcher::EditorLauncher::default().open()?;
+        }
         return Ok(());
     };
     let log = Arc::new(HostLog::open(&directory)?);
@@ -66,6 +70,11 @@ fn main() -> Result<(), Box<dyn Error>> {
         ),
     }
     result
+}
+
+#[cfg(windows)]
+fn open_editor_requested() -> bool {
+    std::env::args_os().skip(1).any(|arg| arg == "--open-editor")
 }
 
 fn run_host(directory: &Path, log: Arc<HostLog>) -> Result<(), Box<dyn Error>> {
@@ -107,7 +116,7 @@ fn run_host(directory: &Path, log: Arc<HostLog>) -> Result<(), Box<dyn Error>> {
         let listener_log = Arc::clone(&log);
         let listener_identity = Arc::clone(&identity);
         let devices = Arc::clone(&features.devices);
-        let start_onboarding = features.onboarding.required(&identity.host_id);
+        let show_editor = open_editor_requested() || features.onboarding.required(&identity.host_id);
         thread::Builder::new()
             .name("pin2deck-websocket".into())
             .spawn(move || {
@@ -125,7 +134,7 @@ fn run_host(directory: &Path, log: Arc<HostLog>) -> Result<(), Box<dyn Error>> {
             &log,
             &identity,
             &devices,
-            start_onboarding,
+            show_editor,
             show_pairing,
         )
     };

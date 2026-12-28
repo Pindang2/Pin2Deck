@@ -51,7 +51,7 @@ pub fn run(
     log: &HostLog,
     identity: &HostIdentity,
     devices: &Devices,
-    start_onboarding: bool,
+    show_editor: bool,
     show_pairing: bool,
 ) -> Result<(), Box<dyn Error>> {
     let menu = Menu::new();
@@ -119,7 +119,7 @@ pub fn run(
 
     let mut message = MSG::default();
     let mut editor_launcher = EditorLauncher::default();
-    if start_onboarding {
+    if show_editor {
         open_editor(directory, log, &mut editor_launcher);
     }
     let _pairing_window = if show_pairing {

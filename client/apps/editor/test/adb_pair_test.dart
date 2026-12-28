@@ -14,6 +14,8 @@ void main() {
 import 'dart:io';
 import 'dart:convert';
 Future<void> main(List<String> args) async {
+  final expected = Platform.environment['SystemRoot'] ?? Directory.systemTemp.path;
+  if (!FileSystemEntity.identicalSync(Directory.current.path, expected)) exit(5);
   final state = File(args.first);
   final cmd = args.skip(1).join(' ');
   if (!cmd.startsWith('-s device1 shell -T ') || cmd.contains('ticket')) exit(1);

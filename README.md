@@ -49,7 +49,7 @@ For larger controls, use [panel zoom](guides/en/README.md#section-04) on Android
 
 ## Device and data management
 
-- The host stores layouts and settings under `%APPDATA%\Pin2Deck`. It protects the editor authentication key and TLS private key with Windows DPAPI. Paired devices use individual keys. Remove lost or unused devices from **Connect phone**.
+- Both Windows editions store layouts and settings under `%APPDATA%\pindang2\Pin2Deck`. On first launch the host moves the old `%APPDATA%\Pin2Deck` folder there. If both folders contain data, it uses the new folder and leaves the old one intact. Close the previous host and editor before switching versions. The host protects the editor authentication key and TLS private key with Windows DPAPI. Paired devices use individual keys. Remove lost or unused devices from **Connect phone**.
 - Button actions run on the PC. Imported backups and presets exclude actions by default. Review paths, arguments and shell commands before approving any imported actions.
 - For a permanently mounted device, consider an LCD, use built-in charging limits when available and avoid leaving a static dashboard on an OLED screen for long periods.
 

@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:pin2deck_core/pin2deck_core.dart';
 import 'package:pin2deck_widgets/pin2deck_widgets.dart';
 
+import 'editor_data.dart';
+
 ThemeData editorTheme(Brightness brightness) {
   final seed = ColorScheme.fromSeed(
     seedColor: const Color(0xff006552),
@@ -33,16 +35,18 @@ ThemeData editorTheme(Brightness brightness) {
 }
 
 class EditorAppearanceStore {
-  const EditorAppearanceStore(this.file);
+  const EditorAppearanceStore(File? file) : _file = file, _local = false;
 
-  factory EditorAppearanceStore.local() {
-    final appData = Platform.environment['APPDATA'];
-    return EditorAppearanceStore(
-      appData == null ? null : File('$appData/Pin2Deck/editor-theme'),
-    );
+  const EditorAppearanceStore.local() : _file = null, _local = true;
+
+  final File? _file;
+  final bool _local;
+
+  File? get file {
+    if (!_local) return _file;
+    final root = editorDataPath;
+    return root == null ? null : File('$root/editor-theme');
   }
-
-  final File? file;
 
   Future<ThemeMode> load() async {
     final target = file;

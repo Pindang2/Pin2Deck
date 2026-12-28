@@ -2,6 +2,7 @@ import 'package:pin2deck_core/pin2deck_core.dart';
 import 'dart:io';
 
 import 'editor_archive.dart';
+import 'editor_data.dart';
 
 const _prefix = 'preset-';
 const _extension = '.json';
@@ -25,11 +26,11 @@ class PanelPresetStore {
   const PanelPresetStore(this.directory);
 
   factory PanelPresetStore.local() {
-    final data = Platform.environment['APPDATA'];
+    final data = editorDataPath;
     if (data == null) {
       throw FileSystemException(tr('Windows app data folder not found.'));
     }
-    return PanelPresetStore(Directory('$data/Pin2Deck/presets'));
+    return PanelPresetStore(Directory('$data/presets'));
   }
 
   final Directory directory;

@@ -11,6 +11,7 @@ import 'package:pin2deck_widgets/pin2deck_widgets.dart';
 import 'discord_settings.dart';
 import 'device_settings.dart';
 import 'editor_appearance.dart';
+import 'editor_data.dart';
 import 'editor_profiles.dart';
 import 'editor_rpc.dart';
 import 'editor_workspace.dart';
@@ -223,10 +224,10 @@ class _EditorConnectionState extends State<_EditorConnection> {
       _message = null;
     });
     try {
-      final directory = Platform.environment['APPDATA'];
+      final directory = editorDataPath;
       if (directory == null) throw const FileSystemException();
       final identity = await File(
-        '$directory/Pin2Deck/host.json',
+          '$directory/host.json',
       ).readAsString();
       if (!mounted) return;
       final digest = sha256.convert(utf8.encode(identity)).toString();

@@ -396,7 +396,7 @@ class AndroidAdb {
       device.serial,
       'install',
       '-r',
-      apk.path,
+      apk.absolute.path,
     ], const Duration(minutes: 2));
     if (result.exitCode == 0) return null;
     final output = result.output;
@@ -489,10 +489,14 @@ class AndroidAdb {
     Duration timeout, {
     String? input,
   }) async {
-    final process = await Process.start(path, [
-      ...this.arguments,
-      ...arguments,
-    ]);
+    // A newly spawned ADB daemon inherits this directory and can outlive the
+    // editor. Keep it outside the tree Velopack needs to rename.
+    final process = await Process.start(
+      path,
+      [...this.arguments, ...arguments],
+      workingDirectory: Platform.environment['SystemRoot'] ??
+          Directory.systemTemp.path,
+    );
     if (input != null) process.stdin.add(utf8.encode(input));
     await process.stdin.close();
     const decoder = Utf8Decoder(allowMalformed: true);
